@@ -1,0 +1,162 @@
+# Sistemas Multimídia — Atividade Prática: Desafio MPEG
+
+**Tema:** compressão de vídeo, redundância temporal, predição, quadros I/P/B e GOP  
+**Ambiente:** Google Colab  
+**Tempo sugerido:** 1h30
+
+## Contexto e objetivo
+
+Nesta atividade você deverá investigar experimentalmente **por que a compressão de vídeo pode explorar mais do que a compressão de imagens isoladas**. O objetivo não é apenas executar comandos: cada resultado deverá ser interpretado à luz da teoria MPEG.
+
+Ao final, relacione: **vídeo → frames → redundância espacial e temporal → predição → I/P/B → GOP → compressão**.
+
+> **Desafio central:** descobrir por que tratar um vídeo apenas como uma sequência de imagens independentes desperdiça oportunidades de compressão.
+
+## 1. Preparação
+
+O Colab normalmente disponibiliza FFmpeg. Nesta atividade ele será apenas a ferramenta experimental; **não é necessário instalá-lo no computador**.
+
+Execute:
+
+## 2. Escolha do vídeo
+
+Envie um vídeo curto, preferencialmente de **10 a 30 segundos**, contendo movimento perceptível: pessoa caminhando, objeto em deslocamento, veículo ou movimentação de câmera.
+
+## 3. Conhecendo o vídeo
+
+Vamos consultar codec, resolução, FPS, duração e bitrate.
+
+### Questões 1 e 2
+
+**1.** Assista ao vídeo e identifique elementos que permanecem semelhantes durante vários frames consecutivos.
+
+**Resposta:**  
+> Escreva aqui.
+
+**2.** Se um vídeo é formado por imagens, por que armazenar cada frame de maneira completamente independente pode não ser eficiente?
+
+**Resposta:**  
+> Escreva aqui.
+
+# Desafio 1 — O que muda entre frames?
+
+Vamos extrair dois frames próximos para observar quanto da cena permanece semelhante.
+
+### Questão 3 — Redundância temporal
+
+Compare os frames. Identifique o que permaneceu semelhante e o que mudou. Seria necessário representar novamente toda a imagem?
+
+Explique, a partir da observação, o conceito de **redundância temporal**.
+
+**Resposta:**  
+> Escreva aqui.
+
+## 4. Produzindo versões comprimidas
+
+Geraremos três versões com H.264/AVC como instrumento experimental. Embora seja uma geração posterior da família MPEG, ele permite observar princípios estudados na aula: compressão temporal, predição e organização dos quadros.
+
+## 5. Compare os tamanhos
+
+### Questão 4 — Compressão × qualidade
+
+Sem cálculos adicionais, descreva a relação observada entre intensidade de compressão, tamanho do arquivo e qualidade esperada.
+
+**Resposta:**  
+> Escreva aqui.
+
+## 6. Inspeção visual
+
+Reproduza as três versões. Observe bordas, detalhes, áreas uniformes, regiões em movimento e artefatos.
+
+### Questão 5 — Evidências visuais
+
+Em qual versão a degradação ficou mais evidente? Ela ocorreu igualmente em toda a imagem? Comente especialmente as regiões em movimento.
+
+**Resposta:**  
+> Escreva aqui.
+
+# Desafio 2 — Encontrando I, P e B
+
+Na codificação de vídeo, diferentes quadros podem assumir funções distintas:
+
+- **I:** codificação intra, independente de outros quadros;
+- **P:** quadro predito a partir de referências anteriores;
+- **B:** quadro com predição que pode utilizar referências em ambas as direções.
+
+Vamos observar a versão de qualidade média.
+
+### Questão 6
+
+Observe a sequência:
+
+1. Existem mais I-frames ou frames preditos?
+2. Por que todos os frames não precisam ser I?
+3. Qual a vantagem de utilizar P e B?
+
+**Resposta:**  
+> Escreva aqui.
+
+# Desafio 3 — GOP
+
+O **Group of Pictures (GOP)** organiza conjuntos de quadros e suas relações de predição. Vamos localizar os I-frames.
+
+### Questão 7 — Interpretando o GOP
+
+Explique a função dos I-frames, por que eles aparecem periodicamente e por que utilizar somente I-frames reduziria a exploração da redundância temporal.
+
+**Resposta:**  
+> Escreva aqui.
+
+# Desafio 4 — Movimento e predição
+
+Considere:
+
+**Situação A:** câmera parada filmando uma sala vazia por vários segundos.  
+**Situação B:** a mesma câmera registra várias pessoas entrando simultaneamente.
+
+### Questão 8
+
+Em qual situação você espera maior previsibilidade temporal entre frames? Explique como isso influencia a compressão, utilizando **redundância temporal** e **predição**.
+
+**Resposta:**  
+> Escreva aqui.
+
+# Desafio 5 — JPEG × MPEG
+
+**Estratégia A:** cada frame é tratado independentemente, como imagens isoladas.
+
+`Frame 1 → JPEG | Frame 2 → JPEG | Frame 3 → JPEG`
+
+**Estratégia B:** o codificador também explora relações entre frames.
+
+`Referência → predição → diferenças → quadros seguintes`
+
+### Questão 9
+
+Compare as estratégias e explique por que a segunda pode apresentar vantagens para vídeo. Diferencie explicitamente **redundância espacial** e **redundância temporal**.
+
+**Resposta:**  
+> Escreva aqui.
+
+# Desafio final — Explique o MPEG a partir do experimento
+
+Produza uma explicação própria, entre **8 e 15 linhas**, respondendo:
+
+> **Por que a compressão de vídeo pode ser mais eficiente quando explora relações entre frames, em vez de tratar o vídeo simplesmente como uma sequência de imagens independentes?**
+
+Relacione obrigatoriamente pelo menos **cinco** conceitos:
+
+**redundância espacial; redundância temporal; predição; estimação/compensação de movimento; I-frame; P-frame; B-frame; GOP; quantização; qualidade.**
+
+### Resposta final
+> Escreva aqui.
+
+## Entrega
+
+Revise as respostas, mantenha as saídas dos experimentos visíveis, salve o notebook com seu nome e entregue o `.ipynb` conforme orientação do professor.
+
+### Critérios de análise
+
+Serão considerados a interpretação dos resultados, a relação entre experimento e teoria, o uso correto da terminologia e a qualidade das justificativas.
+
+> **Não se limite a descrever o que apareceu na tela. O objetivo é explicar por que os resultados ocorreram.**
